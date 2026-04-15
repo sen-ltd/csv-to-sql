@@ -1,0 +1,30 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+$root = dirname(__DIR__);
+$srcDir = $root . '/src';
+
+$autoload = $root . '/vendor/autoload.php';
+if (is_file($autoload)) {
+    require_once $autoload;
+} else {
+    require_once $srcDir . '/Bootstrap.php';
+    \SenLtd\CsvToSql\Bootstrap::registerAutoloader($srcDir);
+}
+
+use SenLtd\CsvToSql\Cli;
+
+$cli = new Cli();
+$argvTail = array_slice($argv, 1);
+$exit = $cli->run(
+    $argvTail,
+    static function (string $s): void {
+        fwrite(STDOUT, $s);
+    },
+    static function (string $s): void {
+        fwrite(STDERR, $s);
+    },
+);
+exit($exit);
