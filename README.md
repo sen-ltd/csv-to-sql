@@ -120,3 +120,9 @@ If you need those, you want a full ETL tool, not a 600-line PHP CLI.
 ## License
 
 MIT.
+
+<!-- sen-publish:links -->
+## Links
+
+- 📝 dev.to: https://dev.to/sendotltd/writing-a-safe-sql-insert-generator-taught-me-why-orms-exist-ik4
+<!-- /sen-publish:links -->
